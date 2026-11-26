@@ -1,0 +1,21 @@
+{pkgs, ...}:
+
+{
+  programs.mpv = {
+    enable = true;
+    package = (
+      pkgs.mpv.override {
+        mpv-unwrapped = pkgs.mpv-unwrapped.override {
+          ffmpeg = pkgs.ffmpeg-full;
+        };
+      };
+    );
+    config = {
+      hwdec = auto-safe;
+      vo = gpu;
+      gpu-context = wayland;
+    };
+    defaultProfiles = [ "gpu-hq" ];
+    scripts = [ pkgs.mpvScripts.mpris ];
+  };
+}
