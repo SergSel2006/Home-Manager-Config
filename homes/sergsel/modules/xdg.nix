@@ -32,6 +32,7 @@
       "image/png" = "qiv.desktop";
       "image/jpeg" = "qiv.desktop";
       "image/webp" = "qiv.desktop";
+      "image/*" = "qiv.desktop";
       "text/markdown" = "md.obsidian.Obsidian.desktop";
       "image/gif" = "mpv.desktop";
     };
@@ -41,6 +42,8 @@
       "${pkgs.steam}/share/applications/steam.desktop"
       "${pkgs.telegram-desktop}/share/applications/org.telegram.desktop.desktop"
       "${pkgs.easyeffects}/share/applications/com.github.wwmm.easyeffects.desktop"
+      "${pkgs.yandex-music}/share/applications/yandex-music.desktop"
+      "${pkgs.librewolf}/share/applications/librewolf.desktop"
     ];
   };
 }

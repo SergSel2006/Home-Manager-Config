@@ -301,7 +301,8 @@
       };
       blur = {
         enable = true;
-        offset = 4;
+        offset = 3;
+        passes = 2;
       };
     };
   };
