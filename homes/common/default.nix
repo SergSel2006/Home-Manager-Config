@@ -6,5 +6,6 @@
     modules/qtgtk.nix
     modules/xdg.nix
     ./shell.nix
+    ./stylix.nix
   ];
 }

@@ -9,8 +9,9 @@
 {
   imports = [
     ../common
-    modules/niri
+    modules/niri-pure
     modules/xdg.nix
+    modules/mpv.nix
     inputs.nix-flatpak.homeManagerModules.nix-flatpak
     # modules/driftwm/main.nix
   ];
@@ -77,6 +78,7 @@
   };
 
   home.file = { };
+  services.gnome-keyring.enable = lib.mkForce false;
 
   age = {
     identityPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
@@ -101,7 +103,7 @@
   programs.bat = {
     enable = true;
     config = {
-      theme = "noctalia";
+      theme = lib.mkDefault "noctalia";
     };
   };
   programs.eza = {
@@ -124,9 +126,14 @@
   programs.home-manager.enable = true;
   programs.alacritty = {
     enable = true;
-    settings = {
+    settings = lib.mkDefault {
       window.opacity = 0.65;
     };
+  };
+
+  programs.librewolf = {
+    enable = true;
+    languagePacks = [ "en" "ru" ];
   };
   services.kdeconnect = {
     enable = true;
@@ -150,16 +157,6 @@
     enable = true;
     cert = config.age.secrets.syncthing-cert.path;
     key = config.age.secrets.syncthing-key.path;
-  };
-  programs.mpv = {
-    enable = true;
-    package = (
-      pkgs.mpv.override {
-        mpv-unwrapped = pkgs.mpv-unwrapped.override {
-          ffmpeg = pkgs.ffmpeg-full;
-        };
-      }
-    );
   };
 
   services.ssh-agent.enable = true;

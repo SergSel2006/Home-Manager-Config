@@ -48,31 +48,7 @@
         community_palette = "Catppuccin Mocha Blue";
         mode = "dark";
         source = "community";
-        templates = {
-          builtin_ids = [
-            "alacritty"
-            "btop"
-            "cava"
-            "gtk3"
-            "gtk4"
-            "kcolorscheme"
-            "niri"
-            "qt"
-          ];
-          community_ids = [
-            "pywalfox"
-            "telegram"
-            "libreoffice"
-            "neovim"
-            "fastfetch"
-            "obs"
-            "papirus-icons"
-            "bat"
-            "fzf"
-          ];
-        };
       };
-      wallpaper.directory = "${config.xdg.dataHome}/wallpapers";
       plugins.enabled = [
         "yocraft/qrcode"
         "rylos/syncthing"
@@ -86,5 +62,4 @@
       };
     };
   };
-  programs.alacritty.settings.general.import = [ "${config.home.homeDirectory}/.config/alacritty/themes/noctalia.toml" ];
 }

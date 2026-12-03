@@ -11,24 +11,8 @@
         source = ../dotfiles/vkBasalt.conf;
         target = "vkBasalt/vkBasalt.conf";
       };
-      "mpv" = {
-        source = ../dotfiles/mpv.conf;
-        target = "mpv/mpv.conf";
-      };
     };
     dataFile = {
-      "arch-tan" = {
-        source = ../data/wallpapers/Arch-Tan.png;
-        target = "wallpapers/Arch-Tan.png";
-      };
-      "nordic" = {
-        source = ../data/wallpapers/wallpaper.png;
-        target = "wallpapers/wallpaper.png";
-      };
-      "galaxy" = {
-        source = ../data/wallpapers/galaxy.png;
-        target = "wallpapers/galaxy.png";
-      };
       "reshade" = {
         source = pkgs.fetchgit {
           url = "https://github.com/renvertere/vk-reshade.git";
@@ -38,6 +22,20 @@
         target = "reshade";
       };
     };
+    mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "inode/directory" = "pcmanfm-qt.desktop";
+      "x-scheme-handler/tg" = "org.telegram.desktop.desktop";
+      "x-scheme-handler/tonsite" = "org.telegram.desktop.desktop";
+      "text/plain" = "org.kde.kate.desktop";
+      "image/png" = "qiv.desktop";
+      "image/jpeg" = "qiv.desktop";
+      "image/webp" = "qiv.desktop";
+      "text/markdown" = "md.obsidian.Obsidian.desktop";
+      "image/gif" = "mpv.desktop";
+    };
+  };
     autostart.entries = [
       "${pkgs.retroshare}/share/applications/retroshare.desktop"
       "${pkgs.steam}/share/applications/steam.desktop"

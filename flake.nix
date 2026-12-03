@@ -27,6 +27,12 @@
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    stylix = {
+      url = "github:nix-community/stylix/release-26.05";
+    };
+    niri-flake = {
+      url = "github:epireyn/niri-flake";
+    };
   };
 
   outputs =
@@ -38,6 +44,8 @@
       nix-flatpak,
       noctalia,
       lanzaboote,
+      stylix,
+      niri-flake,
       ...
     }@inputs:
     let
@@ -52,9 +60,13 @@
         # the path to your home.nix.
         modules = [
           ./homes/sergsel/home.nix
+	  ./stylix.nix
           agenix.homeManagerModules.default
           nix-index-database.homeModules.default
           noctalia.homeModules.default
+	  stylix.homeModules.stylix
+	  niri-flake.homeModules.niri
+	  niri-flake.homeModules.stylix
         ];
 
         # Optionally use extraSpecialArgs
@@ -72,6 +84,9 @@
           lanzaboote.nixosModules.lanzaboote
           agenix.nixosModules.default
           ./systems/Laptop-NixOS/configuration.nix
+	  ./stylix.nix
+	  stylix.nixosModules.stylix
+	  niri-flake.nixosModules.niri
           ({ pkgs, lib, ... }: {
             environment.systemPackages = [
               pkgs.sbctl

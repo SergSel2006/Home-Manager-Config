@@ -21,10 +21,12 @@
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
     loader.timeout = 0;
-    kernelPackages = pkgs.linuxPackages_xanmod_latest;
+    # kernelPackages = pkgs.linuxPackages_xanmod_latest;
+    kernelPackages = pkgs.linuxPackages_latest;
+
     plymouth = {
       enable = true;
-      theme = "bgrt";
+      theme = lib.mkDefault "bgrt";
     };
     consoleLogLevel = 3;
     initrd.verbose = false;
@@ -87,8 +89,6 @@
 
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
-
-  fonts.packages = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
@@ -178,6 +178,8 @@
       "gamemode"
       "libvirtd"
       "networkmanager"
+      "input"
+      "ipfs"
     ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
     description = "Сергей";
@@ -193,8 +195,6 @@
   services.tuned.enable = true;
   services.upower.enable = true;
   services.bpftune.enable = true;
-  programs.firefox.enable = true;
-
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = [
@@ -203,8 +203,6 @@
     pkgs.sbctl
     pkgs.gpu-screen-recorder
     pkgs.virtio-win
-    pkgs.virtiofsd
-    pkgs.apparmor-parser
     pkgs.xwayland-satellite
   ];
 
@@ -212,8 +210,7 @@
 
   programs.niri.enable = true;
   services.iio-niri.enable = true;
-  programs.niri.useNautilus = false;
-  services.gnome.gnome-keyring.enable = false; # secret service
+  services.gnome.gnome-keyring.enable = lib.mkForce false; # secret service
   services.displayManager.ly.enable = true;
 #  services.displayManager.noctalia-greeter = {
 #    enable = true;
@@ -342,6 +339,12 @@
       sensor:modalias:acpi:MDA6655*:*
         ACCEL_MOUNT_MATRIX=0, 1, 0; -1, 0, 0; 0, 0, 1
     '';
+  };
+
+  services.kubo = {
+    enable = true;
+    settings.Addresses.Gateway = [ "/ip4/127.0.0.1/tcp/8091" ];
+    settings.Addresses.API = [ "/ip4/127.0.0.1/tcp/5001" ];
   };
 
   services.evremap = {

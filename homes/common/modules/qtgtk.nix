@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 let
   qtct_settings = {
     Appearance = {
@@ -18,14 +18,6 @@ let
   };
 in
 {
-  home.pointerCursor = {
-    enable = true;
-    gtk.enable = true;
-    dotIcons.enable = true;
-    name = "Bibata_Ghost";
-    package = pkgs.bibata-cursors-translucent;
-    size = 32;
-  };
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
@@ -37,15 +29,15 @@ in
     subpixelRendering = "rgb";
   };
   qt = {
-    enable = true;
-    platformTheme.name = "qtct";
-    qt5ctSettings = qtct_settings;
-    qt6ctSettings = qtct_settings;
+    enable = lib.mkDefault true;
+    platformTheme.name = lib.mkDefault "qtct";
+    qt5ctSettings = lib.mkDefault qtct_settings;
+    qt6ctSettings = lib.mkDefault qtct_settings;
   };
   gtk = {
     enable = true;
     gtk3.enable = true;
-    theme.name = "adw-gtk3-dark";
+    theme.name = lib.mkDefault "adw-gtk3-dark";
     gtk3.extraConfig = {
       gtk-application-prefer-dark-theme = 1;
     };
