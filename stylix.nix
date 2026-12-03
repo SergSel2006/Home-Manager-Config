@@ -8,7 +8,7 @@
     opacity = {
       desktop = 0.1;
       applications = 0.8;
-      terminal = 0.4;
+      terminal = 0.0;
       popups = 0.1;
     };
     cursor = {

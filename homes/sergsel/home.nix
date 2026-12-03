@@ -64,7 +64,7 @@
     pkgs.retroarch-full
     pkgs.nix-search-tv
     pkgs.ffmpeg
-    pkgs.squeekboard
+    # pkgs.squeekboard
     pkgs.mission-center
     pkgs.zoom-us
   ];

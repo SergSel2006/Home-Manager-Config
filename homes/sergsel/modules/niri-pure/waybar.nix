@@ -92,6 +92,7 @@ in
           mpv = "";
           firefox = "";
         };
+	interval = 1;
         "max-length" = 48;
         "on-click" = "${pkgs.playerctl}/bin/playerctl play-pause 2>/dev/null || true";
         "on-click-right" = "${pkgs.playerctl}/bin/playerctl next 2>/dev/null || true";
@@ -117,7 +118,6 @@ in
         "format-icons" = [ "" "" ];
         "tooltip-format" = "Brightness: {percent}%";
         "scroll-step" = 5.0;
-        "min-brightness" = 5.0;
       };
 
       pulseaudio = {

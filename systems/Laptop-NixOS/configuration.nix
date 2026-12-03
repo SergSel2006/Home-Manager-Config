@@ -29,7 +29,6 @@
       theme = lib.mkDefault "bgrt";
     };
     consoleLogLevel = 3;
-    initrd.verbose = false;
     initrd.availableKernelModules = [
       "aesni_intel"
       "cryptd"
@@ -305,24 +304,23 @@
   };
   services.i2pd = {
     enable = true;
-    port = 49723; # please change this on other setupts
-    inTunnels = {
-      "site" = {
-        type = "http";
-        address = "192.168.100.11";
-        port = 8080;
-        keys = "site.dat";
+    settings = {
+      port = {
+        _secret = config.age.secrets.i2pd-port.path;
+	_secretPlaceholder = 0;
+      };
+      precomputation.elgamal = true;
+      sam = {
+        enabled = true;
+	singlethread = false;
       };
     };
-    proto = {
-      http = {
-        enable = true;
-      };
-      httpProxy = {
-        enable = true;
-      };
-      socksProxy = {
-        enable = true;
+    serverTunnels = {
+      "site" = {
+        type = "http";
+        host = "192.168.100.11";
+        port = 8080;
+        keys = "site.dat";
       };
     };
   };
@@ -393,6 +391,7 @@
     ];
     secret-key-files = [ config.age.secrets.nix-key.path ];
     system-features = ["nixos-test" "benchmark" "big-parallel" "kvm"];
+    auto-optimise-store = true;
   };
   nixpkgs.config = {
     allowUnfree = true;

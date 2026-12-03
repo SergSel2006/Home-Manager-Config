@@ -100,6 +100,12 @@
 	    xray = false;
 	  };
 	}
+	{
+          matches = [ { app-id = "^retroshare$"; title = "^retroshare$"; } ];
+          open-floating = true;
+	  open-focused = false;
+	  default-floating-position = { x = 32; y = 32; relative-to = "bottom-right"; };
+	}
         {
           matches = [
 	    { app-id = "^librewolf$"; title = "^Картинка в картинке$"; }
@@ -114,6 +120,12 @@
 	{
           matches = [{ app-id = "^org\\.keepassxc\\.KeePassXC$"; } { title = "^OpenSSH Authentication Passphrase request$"; }];
           block-out-from = "screen-capture";
+	}
+	{
+          matches = [
+            { app-id = "^steam$"; at-startup = true; }
+	  ];
+          open-on-workspace = config.programs.niri.settings.workspaces."games".name;
 	}
 	{
           matches = [ { app-id = "^pcmanfm-qt$"; title = "^Перемещение файлов$"; } 
@@ -150,7 +162,7 @@
 	"XF86AudioRaiseVolume".action.spawn = [ "noctalia" "msg" "volume-up" ];
 	"XF86AudioLowerVolume".action.spawn = [ "noctalia" "msg" "volume-down" ];
 	"XF86AudioMute".action.spawn = [ "noctalia" "msg" "volume-mute" ];
-	"Super+Shift+F23".action.spawn = [ "alacritty" ];
+	"Mod+T".action.spawn = [ "alacritty" ];
 	"XF86MonBrightnessUp".action.spawn = [ "noctalia" "msg" "brightness-up" ];
 	"XF86MonBrightnessDown".action.spawn = [ "noctalia" "msg" "brightness-down" ];
 	"Mod+Ctrl+A".action.move-column-left = [];
