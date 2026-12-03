@@ -1,4 +1,9 @@
-{ pkgs, lib, config, ...}:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 
 let
   swap = pkgs.writeShellScriptBin "waybar-swap" ''
@@ -92,7 +97,7 @@ in
           mpv = "";
           firefox = "";
         };
-	interval = 1;
+        interval = 1;
         "max-length" = 48;
         "on-click" = "${pkgs.playerctl}/bin/playerctl play-pause 2>/dev/null || true";
         "on-click-right" = "${pkgs.playerctl}/bin/playerctl next 2>/dev/null || true";
@@ -103,7 +108,7 @@ in
       "niri/window" = {
         format = "{title}";
         "show-empty" = false;
-	icon = true;
+        icon = true;
       };
 
       clock = {
@@ -115,7 +120,10 @@ in
 
       backlight = {
         format = "{icon} {percent}%";
-        "format-icons" = [ "" "" ];
+        "format-icons" = [
+          ""
+          ""
+        ];
         "tooltip-format" = "Brightness: {percent}%";
         "scroll-step" = 5.0;
       };
@@ -124,7 +132,11 @@ in
         format = "{icon} {volume}%";
         "format-muted" = "󰖁 muted";
         "format-icons" = {
-          default = [ "" "" "" ];
+          default = [
+            ""
+            ""
+            ""
+          ];
         };
         "scroll-step" = 5;
         "on-click" = "${pkgs.pavucontrol}/bin/pavucontrol";
@@ -138,7 +150,12 @@ in
           "transition-duration" = 250;
           "transition-left-to-right" = false;
         };
-        modules = [ "cpu" "temperature" "memory" "custom/swap" ];
+        modules = [
+          "cpu"
+          "temperature"
+          "memory"
+          "custom/swap"
+        ];
       };
 
       cpu = {
@@ -192,9 +209,12 @@ in
 
       "group/control-center" = {
         orientation = "horizontal";
-        modules = [ "custom/notifications" "tray" ];
+        modules = [
+          "custom/notifications"
+          "tray"
+        ];
       };
-     
+
       tray = {
         "icon-size" = 17;
         spacing = 8;
@@ -228,110 +248,110 @@ in
       };
     };
     style = lib.mkAfter ''
-    * {
-      font-family: "${config.stylix.fonts.sansSerif.name}",
-        "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;
-      font-size: 14px;
-      min-height: 0;
-    }
+      * {
+        font-family: "${config.stylix.fonts.sansSerif.name}",
+          "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;
+        font-size: 14px;
+        min-height: 0;
+      }
 
-    window#waybar {
-      background: transparent;
-      color: @base05;
-      margin: 0 10px;
-    }
+      window#waybar {
+        background: transparent;
+        color: @base05;
+        margin: 0 10px;
+      }
 
-    box.module {
-      background: @base01;
-      border: 1px solid @base0D;
-      border-radius: 8px;
-      padding: 0 8px;
-      margin: 0 2px;
-    }
-    label.module {
-      background: @base01;
-      border: 1px solid @base0D;
-      border-radius: 8px;
-      padding: 0 8px;
-      margin: 0 2px;
-      color: @base05;
-    }
+      box.module {
+        background: @base01;
+        border: 1px solid @base0D;
+        border-radius: 8px;
+        padding: 0 8px;
+        margin: 0 2px;
+      }
+      label.module {
+        background: @base01;
+        border: 1px solid @base0D;
+        border-radius: 8px;
+        padding: 0 8px;
+        margin: 0 2px;
+        color: @base05;
+      }
 
 
 
-    #workspaces {
-      padding: 0px;
-    }
-    #workspaces button {
-      color: @base04;
-      background: transparent;
-      border: 0;
-      border-radius: 8px;
-      padding: 0 8px;
-    }
+      #workspaces {
+        padding: 0px;
+      }
+      #workspaces button {
+        color: @base04;
+        background: transparent;
+        border: 0;
+        border-radius: 8px;
+        padding: 0 8px;
+      }
 
-    #workspaces button.focused,
-    #workspaces button.hover,
-    #workspaces button.active {
-      color: @base0D;
-      background: @base02;
-    }
+      #workspaces button.focused,
+      #workspaces button.hover,
+      #workspaces button.active {
+        color: @base0D;
+        background: @base02;
+      }
 
-    #workspaces button.urgent {
-      color: @base08;
-    }
+      #workspaces button.urgent {
+        color: @base08;
+      }
 
-    #pulseaudio.muted,
-    #network.disconnected,
-    #bluetooth.disabled {
-      color: @base03;
-    }
-    #keyboard-state label {
-      margin: 2px;
-    }
-    #keyboard-state label.locked {
-      color: @base0A;
-    }
+      #pulseaudio.muted,
+      #network.disconnected,
+      #bluetooth.disabled {
+        color: @base03;
+      }
+      #keyboard-state label {
+        margin: 2px;
+      }
+      #keyboard-state label.locked {
+        color: @base0A;
+      }
 
-    #custom-notifications {
-      border-right: 0;
-      padding-right: 0px;
-      margin-right: 0px;
-      border-radius: 8px 0px 0px 8px;
-    }
+      #custom-notifications {
+        border-right: 0;
+        padding-right: 0px;
+        margin-right: 0px;
+        border-radius: 8px 0px 0px 8px;
+      }
 
-    #tray {
-      border-left: 0;
-      margin-left: 0;
-      border-radius: 0px 8px 8px 0px;
-    }
+      #tray {
+        border-left: 0;
+        margin-left: 0;
+        border-radius: 0px 8px 8px 0px;
+      }
 
-    #group-system-monitor,
-    #group-control-center
-    {
-      margin: 0 2px;
-    }
+      #group-system-monitor,
+      #group-control-center
+      {
+        margin: 0 2px;
+      }
 
-    #cpu.warning,
-    #temperature.critical {
-      color: @base0A;
-    }
+      #cpu.warning,
+      #temperature.critical {
+        color: @base0A;
+      }
 
-    #cpu.critical {
-      color: @base08;
-    }
+      #cpu.critical {
+        color: @base08;
+      }
 
-    #custom-power {
-      color: @base08;
-    }
+      #custom-power {
+        color: @base08;
+      }
 
-    tooltip {
-      color: @base05;
-      background: @base00;
-      border: 1px solid @base02;
-      border-radius: 8px;
-    }
-  '';
+      tooltip {
+        color: @base05;
+        background: @base00;
+        border: 1px solid @base02;
+        border-radius: 8px;
+      }
+    '';
   };
   stylix.targets.waybar = {
     enable = true;

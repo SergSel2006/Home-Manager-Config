@@ -78,6 +78,7 @@
       devShells.${system}.default = pkgs.mkShellNoCC {
         packages = [
           pkgs.nixd
+	  pkgs.nixfmt
           pkgs.age
         ];
       };
