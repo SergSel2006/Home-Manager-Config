@@ -61,7 +61,7 @@
     pkgs.udiskie
     pkgs.gvfs
     pkgs.ffmpegthumbnailer
-    pkgs.retroarch-full
+    pkgs.retroarch
     pkgs.nix-search-tv
     pkgs.ffmpeg
     # pkgs.squeekboard
@@ -126,8 +126,19 @@
   programs.home-manager.enable = true;
   programs.alacritty = {
     enable = true;
-    settings = lib.mkDefault {
-      window.opacity = 0.65;
+    settings = {
+      mouse.bindings = [
+        {
+          mouse = "WheelUp";
+          mods = "Control";
+          action = "IncreaseFontSize";
+        }
+        {
+          mouse = "WheelDown";
+          mods = "Control";
+          action = "DecreaseFontSize";
+        }
+      ];
     };
   };
 

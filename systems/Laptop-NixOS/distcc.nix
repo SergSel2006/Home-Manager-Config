@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   users.users  = {
@@ -13,8 +13,8 @@
   };
   nix.settings = {
     extra-substituters = [
-      "ssh-ng://Laptop-NixOS"
-      "ssh-ng://nix-desktop"
+      "ssh-ng://Laptop-NixOS?compress=true"
+      "ssh-ng://nix-desktop?compress=true"
     ];
     trusted-public-keys = [
       "Laptop-NixOS:ZSEvdCPA1JVFzzaYcN+tQdDg+CzQiHBqasDWa8Spe8E="

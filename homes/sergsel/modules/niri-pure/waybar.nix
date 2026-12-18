@@ -25,14 +25,14 @@ let
   powerMenu = pkgs.writeShellScriptBin "waybar-power-menu" ''
     set -eu
     choice="$(
-    printf '%s\n' 'Logout' 'Sleep' 'Power off' 'Reboot' \
+    printf '%s\n' '󰍃 Logout' '󰒲 Sleep' '󰐥 Power off' '󰜉 Reboot' \
     | ${pkgs.fuzzel}/bin/fuzzel --dmenu --prompt 'Power> ')" || exit 0
 
     case "$choice" in
-      Logout)    niri msg action quit ;;
-      Sleep)     systemctl suspend ;;
-      'Power off') systemctl poweroff ;;
-      Reboot)    systemctl reboot ;;
+      '󰍃 Logout')    niri msg action quit ;;
+      '󰒲 Sleep')     systemctl suspend ;;
+      '󰐥 Power off') systemctl poweroff ;;
+      '󰜉 Reboot')    systemctl reboot ;;
     esac
   '';
 in
@@ -170,13 +170,12 @@ in
 
       temperature = {
         format = " {temperatureC}°";
-        "tooltip-format" = "Temperature: {temperatureC}°C";
         "critical-threshold" = 80;
         "interval" = 5;
       };
 
       memory = {
-        format = " {used:0.1f}G";
+        format = "󰘚 {percentage}%";
         "tooltip-format" = "RAM: {used:0.1f} GiB used / {total:0.1f} GiB";
         "interval" = 5;
       };

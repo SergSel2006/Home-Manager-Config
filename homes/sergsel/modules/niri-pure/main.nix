@@ -235,30 +235,33 @@
         "Mod+E".action.spawn = [ "fuzzel" ];
         "Mod+L".action.spawn = [ "swaylock" ];
         "XF86AudioRaiseVolume".action.spawn = [
-          "noctalia"
-          "msg"
-          "volume-up"
+          "${pkgs.wireplumber}/bin/wpctl"
+	  "set-volume"
+	  "@DEFAULT_AUDIO_SINK@"
+	  "5%+"
         ];
         "XF86AudioLowerVolume".action.spawn = [
-          "noctalia"
-          "msg"
-          "volume-down"
+          "${pkgs.wireplumber}/bin/wpctl"
+	  "set-volume"
+	  "@DEFAULT_AUDIO_SINK@"
+	  "5%-"
         ];
         "XF86AudioMute".action.spawn = [
-          "noctalia"
-          "msg"
-          "volume-mute"
+          "${pkgs.wireplumber}/bin/wpctl"
+	  "set-mute"
+	  "@DEFAULT_AUDIO_SINK@"
+	  "toggle"
         ];
         "Mod+T".action.spawn = [ "alacritty" ];
         "XF86MonBrightnessUp".action.spawn = [
-          "noctalia"
-          "msg"
-          "brightness-up"
-        ];
+          "${pkgs.brightnessctl}/bin/brightnessctl"
+	  "s"
+	  "5%+"
+	  ];
         "XF86MonBrightnessDown".action.spawn = [
-          "noctalia"
-          "msg"
-          "brightness-down"
+          "${pkgs.brightnessctl}/bin/brightnessctl"
+	  "s"
+	  "5%-"
         ];
         "Mod+Ctrl+A".action.move-column-left = [ ];
         "Mod+Ctrl+S".action.move-window-down = [ ];
